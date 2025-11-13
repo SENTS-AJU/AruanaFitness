@@ -1,0 +1,28 @@
+// Paleta de Cores - Laranja e Preto
+$primary-color: #FF6B00;       // Laranja vibrante
+$secondary-color: #FF8C00;     // Laranja mais claro
+$accent-color: #FFB700;        // Laranja dourado
+$bg-dark: #0A0A0A;             // Preto profundo
+$bg-gray: #1A1A1A;             // Cinza escuro
+$text-light: #FFFFFF;          // Branco
+$text-gray: #B0B0B0;           // Cinza claro
+$border-color: #2A2A2A;        // Borda cinza escuro
+
+// Gradientes
+$gradient-primary: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+$gradient-dark: linear-gradient(135deg, $bg-dark 0%, $bg-gray 100%);
+
+// Sombras
+$shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+$shadow-md: 0 4px 20px rgba(0, 0, 0, 0.5);
+$shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.7);
+$shadow-orange: 0 5px 25px rgba(255, 107, 0, 0.4);
+
+// Transições
+$transition-fast: 0.3s ease;
+$transition-normal: 0.5s ease;
+
+// Breakpoints
+$mobile: 640px;
+$tablet: 968px;
+$desktop: 1200px;

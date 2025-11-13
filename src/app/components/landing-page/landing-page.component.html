@@ -1,0 +1,441 @@
+<!-- Header / Navigation -->
+<header class="header">
+  <div class="container">
+    <nav class="navbar">
+      <a href="#home" class="logo">
+        <img src="assets/aruanafit.png" alt="Aruana Fit" class="logo-image">
+      </a>
+      
+      <!-- Mobile Menu Toggle -->
+      <button class="menu-toggle" (click)="toggleMenu()" [class.active]="menuOpen">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <!-- Navigation Menu -->
+      <ul class="nav-menu" [class.active]="menuOpen">
+        <li><a href="#home" class="nav-link" (click)="closeMenu()">Home</a></li>
+        <li><a href="#planos" class="nav-link" (click)="closeMenu()">Planos</a></li>
+        <li><a href="#modalidades" class="nav-link" (click)="closeMenu()">Modalidades</a></li>
+        <li><a href="#localizacao" class="nav-link" (click)="closeMenu()">Localização</a></li>
+        <li><a href="#contato" class="nav-link btn-matricula" (click)="closeMenu()">Matricule-se</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Toast Notification -->
+<div class="toast-notification" [class.show]="mostrarToast" [class.success]="toastTipo === 'success'" [class.error]="toastTipo === 'error'" [class.warning]="toastTipo === 'warning'">
+  <div class="toast-icon">
+    <svg *ngIf="toastTipo === 'success'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <svg *ngIf="toastTipo === 'error'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="15" y1="9" x2="9" y2="15"></line>
+      <line x1="9" y1="9" x2="15" y2="15"></line>
+    </svg>
+  </div>
+  <div class="toast-content">
+    <h4 class="toast-title">{{ toastTitulo }}</h4>
+    <p class="toast-message">{{ toastMensagem }}</p>
+  </div>
+  <button class="toast-close" (click)="fecharToast()">✕</button>
+</div>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content scroll-animate">
+      <h1 class="hero-title">Transforme seu Corpo, <span class="highlight">Transforme sua Vida</span></h1>
+      <p class="hero-subtitle">Academia completa com equipamentos de última geração, instrutores qualificados e mais de 15 modalidades para você escolher</p>
+      <div class="hero-buttons">
+        <a href="#planos" class="btn btn-primary btn-large">
+          Ver Planos
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+        <button class="btn btn-secondary btn-large" (click)="abrirWhatsApp()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+          </svg>
+          WhatsApp
+        </button>
+      </div>
+      
+      <div class="hero-stats">
+        <div class="stat-item scroll-animate">
+          <h3>2000+</h3>
+          <p>Alunos Ativos</p>
+        </div>
+        <div class="stat-item scroll-animate">
+          <h3>6+</h3>
+          <p>Modalidades</p>
+        </div>
+        <div class="stat-item scroll-animate">
+          <h3>13+</h3>
+          <p>Anos de Experiência</p>
+        </div>
+        <div class="stat-item scroll-animate">
+          <h3>98%</h3>
+          <p>Satisfação</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Planos Section -->
+<section id="planos" class="planos">
+  <div class="container">
+    <div class="section-header scroll-animate">
+      <h2 class="section-title">Escolha seu <span class="highlight">Plano</span></h2>
+      <p class="section-subtitle">Planos flexíveis que se adaptam aos seus objetivos e orçamento</p>
+    </div>
+
+    <div class="planos-grid">
+      <div class="plano-card scroll-animate" *ngFor="let plano of planos" [class.destaque]="plano.destaque">
+        <div class="plano-badge" *ngIf="plano.destaque">MAIS POPULAR</div>
+        <div class="plano-header">
+          <h3>{{ plano.nome }}</h3>
+          <p class="plano-desc">{{ plano.descricao }}</p>
+          <div class="plano-preco">
+            <span class="preco-valor">{{ plano.preco }}</span>
+            <span class="preco-periodo">/mês</span>
+          </div>
+        </div>
+        <div class="plano-body">
+          <ul class="beneficios-list">
+            <li *ngFor="let beneficio of plano.beneficios">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              {{ beneficio }}
+            </li>
+          </ul>
+        </div>
+        <div class="plano-footer">
+          <button class="btn-plano" (click)="selecionarPlano(plano.nome)">
+            Escolher Plano
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modalidades Section -->
+<section id="modalidades" class="modalidades">
+  <div class="container">
+    <div class="section-header scroll-animate">
+      <h2 class="section-title">Nossas <span class="highlight">Modalidades</span></h2>
+      <p class="section-subtitle">Diversas opções para você alcançar seus objetivos</p>
+    </div>
+
+    <div class="modalidades-grid">
+      <div class="modalidade-card scroll-animate" *ngFor="let modalidade of modalidades">
+        <div class="modalidade-image">
+          <img [src]="modalidade.image" [alt]="modalidade.nome">
+          <div class="modalidade-overlay">
+            <span class="modalidade-icone">{{ modalidade.icone }}</span>
+          </div>
+        </div>
+        <div class="modalidade-info">
+          <h3>{{ modalidade.nome }}</h3>
+          <p>{{ modalidade.descricao }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="horarios-info scroll-animate">
+      <h3>Horários de Funcionamento</h3>
+      <div class="horarios-grid">
+        <div class="horario-item" *ngFor="let horario of horarios">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <div>
+            <strong>{{ horario.dia }}</strong>
+            <span>{{ horario.horario }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Localização Section -->
+<section id="localizacao" class="localizacao">
+  <div class="container">
+    <div class="section-header scroll-animate">
+      <h2 class="section-title">Nossa <span class="highlight">Localização</span></h2>
+      <p class="section-subtitle">Venha nos visitar e conheça nossa estrutura</p>
+    </div>
+
+    <div class="localizacao-content scroll-animate">
+      <div class="localizacao-info">
+        <div class="info-item">
+          <div class="info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <h4>Endereço</h4>
+            <p>Avenida Principal, 1000<br>Centro - Cidade/Estado<br>CEP: 12345-678</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <div>
+            <h4>Telefone</h4>
+            <p>(11) 99999-9999</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h4>E-mail</h4>
+            <p>contato&#64;fitpower.com.br</p>
+          </div>
+        </div>
+
+        <button class="btn-maps" (click)="verLocalizacao()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+            <line x1="8" y1="2" x2="8" y2="18"></line>
+            <line x1="16" y1="6" x2="16" y2="22"></line>
+          </svg>
+          Ver no Google Maps
+        </button>
+      </div>
+
+      <div class="localizacao-mapa">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0977!2d-46.6339!3d-23.5505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzAxLjgiUyA0NsKwMzgnMDIuMCJX!5e0!3m2!1spt-BR!2sbr!4v1234567890!5m2!1spt-BR!2sbr"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contato / Formulário -->
+<section id="contato" class="contato">
+  <div class="container">
+    <div class="section-header scroll-animate">
+      <h2 class="section-title">Faça sua <span class="highlight">Matrícula</span></h2>
+      <p class="section-subtitle">Preencha o formulário e entraremos em contato via WhatsApp</p>
+    </div>
+
+    <div class="contato-content scroll-animate">
+      <div class="contato-form">
+        <div class="plano-selecionado" *ngIf="planoSelecionado">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>Plano selecionado: <strong>{{ planoSelecionado }}</strong></span>
+        </div>
+
+        <form [formGroup]="contatoForm" (ngSubmit)="enviarFormulario()">
+          <div class="form-group">
+            <label for="nome">Nome Completo *</label>
+            <input 
+              type="text" 
+              id="nome" 
+              formControlName="nome" 
+              placeholder="Digite seu nome completo"
+              [class.error]="contatoForm.get('nome')?.invalid && contatoForm.get('nome')?.touched"
+            >
+            <span class="error-message" *ngIf="contatoForm.get('nome')?.invalid && contatoForm.get('nome')?.touched">
+              Nome é obrigatório
+            </span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">E-mail *</label>
+              <input 
+                type="email" 
+                id="email" 
+                formControlName="email" 
+                placeholder="seu@email.com"
+                [class.error]="contatoForm.get('email')?.invalid && contatoForm.get('email')?.touched"
+              >
+              <span class="error-message" *ngIf="contatoForm.get('email')?.invalid && contatoForm.get('email')?.touched">
+                E-mail válido é obrigatório
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="telefone">Telefone / WhatsApp *</label>
+              <input 
+                type="tel" 
+                id="telefone" 
+                formControlName="telefone" 
+                placeholder="(11) 99999-9999"
+                [class.error]="contatoForm.get('telefone')?.invalid && contatoForm.get('telefone')?.touched"
+              >
+              <span class="error-message" *ngIf="contatoForm.get('telefone')?.invalid && contatoForm.get('telefone')?.touched">
+                Telefone é obrigatório
+              </span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="idade">Idade *</label>
+              <input 
+                type="number" 
+                id="idade" 
+                formControlName="idade" 
+                placeholder="Ex: 25"
+                min="14"
+                [class.error]="contatoForm.get('idade')?.invalid && contatoForm.get('idade')?.touched"
+              >
+              <span class="error-message" *ngIf="contatoForm.get('idade')?.invalid && contatoForm.get('idade')?.touched">
+                Idade mínima: 14 anos
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="plano">Plano *</label>
+              <select 
+                id="plano" 
+                formControlName="plano"
+                [class.error]="contatoForm.get('plano')?.invalid && contatoForm.get('plano')?.touched"
+              >
+                <option value="">Selecione um plano</option>
+                <option *ngFor="let plano of planos" [value]="plano.nome">{{ plano.nome }} - {{ plano.preco }}/mês</option>
+              </select>
+              <span class="error-message" *ngIf="contatoForm.get('plano')?.invalid && contatoForm.get('plano')?.touched">
+                Selecione um plano
+              </span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem">Mensagem (Opcional)</label>
+            <textarea 
+              id="mensagem" 
+              formControlName="mensagem" 
+              rows="4" 
+              placeholder="Conte-nos sobre seus objetivos ou faça perguntas..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit" [disabled]="enviando">
+            <span *ngIf="!enviando">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+              Enviar para WhatsApp
+            </span>
+            <span *ngIf="enviando">Enviando...</span>
+          </button>
+
+          <p class="form-disclaimer">
+            * Campos obrigatórios. Suas informações serão enviadas via WhatsApp para finalizarmos sua matrícula.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <span class="logo-icon">💪</span>
+          <span class="logo-text">FitPower</span>
+        </div>
+        <p>Transforme seu corpo, transforme sua vida.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link" (click)="abrirWhatsApp()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Links Rápidos</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#modalidades">Modalidades</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Horário</h4>
+        <ul>
+          <li>Segunda a Sexta: 06:00 - 22:00</li>
+          <li>Sábados: 08:00 - 18:00</li>
+          <li>Domingos: 09:00 - 14:00</li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Contato</h4>
+        <ul>
+          <li>📍 Av. Principal, 1000 - Centro</li>
+          <li>📞 (11) 99999-9999</li>
+          <li>📧 contato&#64;fitpower.com.br</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 SENTS. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<button class="whatsapp-float" (click)="abrirWhatsApp()" title="Fale conosco no WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</button>
