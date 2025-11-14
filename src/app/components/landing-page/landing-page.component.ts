@@ -119,40 +119,28 @@ export class LandingPageComponent implements OnInit, OnDestroy {
       image: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?w=600&h=400&fit=crop'
     },
     {
-      nome: 'Yoga',
-      descricao: 'Práticas de yoga para flexibilidade, equilíbrio e bem-estar mental',
-      icone: '🧘',
-      image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=400&fit=crop'
-    },
-    {
-      nome: 'CrossFit',
-      descricao: 'Treinos funcionais de alta intensidade para força e resistência',
-      icone: '🏋️',
-      image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop'
-    },
-    {
-      nome: 'Spinning',
-      descricao: 'Aulas de ciclismo indoor com música motivadora e instrutores especializados',
-      icone: '🚴',
-      image: 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600&h=400&fit=crop'
-    },
-    {
-      nome: 'Pilates',
-      descricao: 'Exercícios para fortalecimento do core, postura e flexibilidade',
-      icone: '🤸',
-      image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&h=400&fit=crop'
-    },
-    {
-      nome: 'Boxe',
-      descricao: 'Treino de boxe para condicionamento cardiovascular e técnica de luta',
+      nome: 'Muay Thai',
+      descricao: 'Arte marcial tailandesa focada em técnicas de combate e condicionamento físico',
       icone: '🥊',
       image: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&h=400&fit=crop'
     },
     {
-      nome: 'Natação',
-      descricao: 'Aulas de natação em piscina aquecida para todos os níveis',
-      icone: '🏊',
-      image: 'https://images.unsplash.com/photo-1600965962102-9d260a71890d?w=600&h=400&fit=crop'
+      nome: 'Funcional',
+      descricao: 'Treinos funcionais de alta intensidade para força, resistência e agilidade',
+      icone: '🏋️',
+      image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop'
+    },
+    {
+      nome: 'Ginástica',
+      descricao: 'Exercícios de ginástica para desenvolvimento motor e condicionamento geral',
+      icone: '🤸',
+      image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&h=400&fit=crop'
+    },
+    {
+      nome: 'Flexibilidade e Mobilidade',
+      descricao: 'Práticas focadas em alongamento, mobilidade articular e bem-estar corporal',
+      icone: '🧘',
+      image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=400&fit=crop'
     }
   ];
 
